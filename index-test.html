@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KOTOBA — Feed v2 test</title>
+</head>
+<body>
+  <main>
+    <h1>KOTOBA — Feed v2 (pruebas)</h1>
+    <p>Esta es una página de prueba aislada. No reemplaza el <code>index.html</code> principal.</p>
+    <p>Para probar el algoritmo con la interfaz real, copia aquí una versión de prueba del
+    <code>index.html</code> actual y conserva la carga de <code>feed-ranker.js</code> desde esta carpeta.</p>
+    <p>No conectes ni modifiques Supabase desde esta página de prueba sin autorización explícita.</p>
+  </main>
+  <script src="./feed-ranker.js"></script>
+  <script>
+    // Prueba mínima local: datos ficticios, sin conexión a Supabase.
+    const samplePosts = [
+      { id: "a", user_id: "user-1", created_at: new Date(Date.now() - 3600000).toISOString(), likeCount: 12, replyCount: 3, followedByMe: true },
+      { id: "b", user_id: "user-2", created_at: new Date(Date.now() - 7200000).toISOString(), likeCount: 4, replyCount: 1, followedByMe: false },
+      { id: "c", user_id: "user-1", created_at: new Date(Date.now() - 1800000).toISOString(), likeCount: 2, replyCount: 0, followedByMe: true }
+    ];
+    console.log("KOTOBA Feed v2 test:", window.KotobaFeedRanker.rankFeedPosts(samplePosts));
+  </script>
+</body>
+</html>
