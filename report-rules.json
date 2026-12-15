@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "language": "es",
+  "scope": {
+    "initial": "comments_on_public_accounts",
+    "note": "Configuración inicial propuesta. No incluye mensajes privados ni publicaciones completas."
+  },
+  "matching": {
+    "case_insensitive": true,
+    "normalize_accents": true,
+    "trim_whitespace": true,
+    "whole_word_for_terms": true,
+    "phrase_match_for_phrases": true,
+    "note": "Normalizar el texto antes de comparar. Las coincidencias son señales para revisión, no una conclusión automática."
+  },
+  "actions": {
+    "low": "save_detection_for_review",
+    "medium": "create_moderation_report",
+    "high": "create_priority_moderation_report"
+  },
+  "safety": {
+    "auto_delete_content": false,
+    "auto_suspend_accounts": false,
+    "auto_delete_accounts": false,
+    "require_admin_review_before_sanction": true,
+    "allow_user_appeal": true,
+    "note": "No sancionar ni eliminar cuentas únicamente por una coincidencia de palabras o por cantidad de reportes."
+  },
+  "rules": [
+    {
+      "id": "HAR-001",
+      "category": "acoso",
+      "severity": "low",
+      "match_type": "phrase",
+      "terms": [
+        "no servís para nada",
+        "das vergüenza",
+        "sos un inútil",
+        "sos una inútil"
+      ],
+      "action": "save_detection_for_review",
+      "enabled": true,
+      "review_note": "Puede haber usos citados, irónicos o contextuales. Revisar el comentario completo."
+    },
+    {
+      "id": "HAR-002",
+      "category": "acoso",
+      "severity": "medium",
+      "match_type": "phrase",
+      "terms": [
+        "te voy a perseguir",
+        "no te voy a dejar en paz"
+      ],
+      "action": "create_moderation_report",
+      "enabled": true,
+      "review_note": "Evaluar contexto y reiteración."
+    },
+    {
+      "id": "THR-001",
+      "category": "amenazas",
+      "severity": "high",
+      "match_type": "phrase",
+      "terms": [
+        "te voy a hacer daño",
+        "te voy a encontrar y te vas a arrepentir",
+        "vas a pagar por esto"
+      ],
+      "action": "create_priority_moderation_report",
+      "enabled": true,
+      "review_note": "Revisión prioritaria; no aplicar sanción automáticamente."
+    },
+    {
+      "id": "DIS-001",
+      "category": "discriminacion",
+      "severity": "medium",
+      "match_type": "phrase",
+      "terms": [
+        "no deberías estar acá por cómo sos",
+        "personas como vos no tienen lugar acá"
+      ],
+      "action": "create_moderation_report",
+      "enabled": true,
+      "review_note": "Lista inicial basada en frases para reducir falsos positivos."
+    },
+    {
+      "id": "SPM-001",
+      "category": "spam",
+      "severity": "low",
+      "match_type": "phrase",
+      "terms": [
+        "clic aquí para ganar",
+        "ganá dinero fácilmente",
+        "gana dinero facilmente"
+      ],
+      "action": "save_detection_for_review",
+      "enabled": true,
+      "review_note": "No marcar una URL aislada como spam sin revisar repetición y contexto."
+    },
+    {
+      "id": "SPM-002",
+      "category": "spam",
+      "severity": "medium",
+      "match_type": "pattern",
+      "pattern": "same_link_repeated",
+      "parameters": {
+        "minimum_repetitions": 3,
+        "scope": "same_user_comments"
+      },
+      "action": "create_moderation_report",
+      "enabled": true,
+      "review_note": "Requiere lógica backend para comparar comentarios del mismo usuario."
+    },
+    {
+      "id": "IMP-001",
+      "category": "suplantacion",
+      "severity": "high",
+      "match_type": "phrase",
+      "terms": [
+        "soy el administrador, pasame tus datos",
+        "dame tu contraseña para verificar tu cuenta",
+        "somos soporte de kotoba, envíanos tu contraseña"
+      ],
+      "action": "create_priority_moderation_report",
+      "enabled": true,
+      "review_note": "Revisar si el mensaje intenta hacerse pasar por el equipo. KOTOBA nunca debe pedir contraseñas."
+    },
+    {
+      "id": "ABU-001",
+      "category": "abuso_sistema",
+      "severity": "medium",
+      "match_type": "pattern",
+      "pattern": "repeated_reports_against_same_user",
+      "parameters": {
+        "minimum_reports": 5,
+        "window_hours": 24,
+        "distinct_reporters": 3
+      },
+      "action": "create_moderation_report",
+      "enabled": true,
+      "review_note": "Señal de posible abuso coordinado; nunca sancionar sin revisión."
+    }
+  ]
+}
