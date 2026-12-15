@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "language": "es",
+  "categories": [
+    {
+      "id": "acoso",
+      "name": "Acoso e intimidación",
+      "description": "Insultos dirigidos, humillaciones y hostigamiento reiterado.",
+      "default_severity": "low"
+    },
+    {
+      "id": "amenazas",
+      "name": "Amenazas",
+      "description": "Mensajes que expresan intención de causar daño o intimidar.",
+      "default_severity": "high"
+    },
+    {
+      "id": "discriminacion",
+      "name": "Discriminación",
+      "description": "Ataques o exclusión dirigidos a personas por características personales o pertenencia a un grupo.",
+      "default_severity": "medium"
+    },
+    {
+      "id": "spam",
+      "name": "Spam y publicidad abusiva",
+      "description": "Promociones engañosas, enlaces repetidos y publicidad no solicitada.",
+      "default_severity": "low"
+    },
+    {
+      "id": "suplantacion",
+      "name": "Suplantación y engaños",
+      "description": "Intentos de hacerse pasar por el equipo de KOTOBA o de obtener datos privados.",
+      "default_severity": "high"
+    },
+    {
+      "id": "abuso_sistema",
+      "name": "Abuso del sistema de reportes",
+      "description": "Uso coordinado o reiterado de reportes para hostigar o perjudicar a otra persona.",
+      "default_severity": "medium"
+    }
+  ]
+}
